@@ -8,5 +8,6 @@ use ChristianBrown\CloudRunFunction\DataProviderInterface as BaseDataProviderInt
 
 interface DataProviderInterface extends BaseDataProviderInterface
 {
+    public const string ERROR_LOG_PREFIX = 'Met Office current weather write failed: ';
     public const string ERROR_NO_FORECAST = 'No weather forecast is currently available for this location.';
 }
