@@ -6,6 +6,7 @@ date_default_timezone_set('UTC');
 
 use ChristianBrown\Database\ClimateMeasurementRecorder;
 use ChristianBrown\Database\EntityManagerFactory;
+use ChristianBrown\Database\MetOfficeCurrentWeatherRecorder;
 use ChristianBrown\CloudRunFunction\AllowOriginResolver;
 use ChristianBrown\CloudRunFunction\CacheHeaderBuilder;
 use ChristianBrown\CloudRunFunction\CloudRunFunctionFactory;
@@ -19,6 +20,7 @@ use ChristianBrown\MetOffice\MetOfficeFactory;
 use ChristianBrown\MetOfficeWeather\CloudRunFunctionFactoryInterface;
 use ChristianBrown\MetOfficeWeather\ConfigInterface;
 use ChristianBrown\MetOfficeWeather\ConfigTransformer;
+use ChristianBrown\MetOfficeWeather\CurrentWeatherRecordingDataProvider;
 use ChristianBrown\MetOfficeWeather\DataProvider;
 use ChristianBrown\MetOfficeWeather\Field\DewPointFieldMapper;
 use ChristianBrown\MetOfficeWeather\Field\FeelsLikeFieldMapper;
@@ -93,7 +95,12 @@ function run(ServerRequestInterface $request): ResponseInterface
             $climateMeasurementRecorder = new ClimateMeasurementRecorder($entityManager);
 
             $coordinates = new Coordinates($config->getLatitude(), $config->getLongitude());
-            $dataProvider = new DataProvider($hourlyApi, $outputTransformer, $climateMeasurementRecorder, $coordinates, new NativeClock());
+            $clock = new NativeClock();
+            $dataProvider = new DataProvider($hourlyApi, $outputTransformer, $climateMeasurementRecorder, $coordinates, $clock);
+
+            // Each response is also saved as the current weather, which the smart
+            // home reader serves from the database.
+            $dataProvider = new CurrentWeatherRecordingDataProvider($dataProvider, new MetOfficeCurrentWeatherRecorder($entityManager), $clock);
 
             return $this->cloudRunFunctionFactory->create($dataProvider, $config->getFunctionConfig());
         }

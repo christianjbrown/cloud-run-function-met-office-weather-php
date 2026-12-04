@@ -133,12 +133,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/christianjbrown/christianbrown-database-orm-php.git",
-                "reference": "99661738f9e010922eecf0fc391bfe1c76f38587"
+                "reference": "10af6760ab4da71210b5339b251c23db2fb334c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/christianbrown-database-orm-php/zipball/99661738f9e010922eecf0fc391bfe1c76f38587",
-                "reference": "99661738f9e010922eecf0fc391bfe1c76f38587",
+                "url": "https://api.github.com/repos/christianjbrown/christianbrown-database-orm-php/zipball/10af6760ab4da71210b5339b251c23db2fb334c0",
+                "reference": "10af6760ab4da71210b5339b251c23db2fb334c0",
                 "shasum": ""
             },
             "require": {
@@ -204,7 +204,7 @@
             "support": {
                 "source": "https://github.com/christianjbrown/christianbrown-database-orm-php/tree/main"
             },
-            "time": "2026-10-10T22:04:04+00:00"
+            "time": "2026-12-04T14:53:11+00:00"
         },
         {
             "name": "christianjbrown/cloud-run-function-lib",

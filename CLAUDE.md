@@ -23,7 +23,9 @@ locally.
 humidity to the shared `met_office_weather` table (append-only, one row per origin request), via the
 shared `EntityManagerFactory` + `ClimateMeasurementRecorder` from `christianbrown-database-orm`.
 The write is best-effort: `DataProvider` wraps it in a `try/catch` and `error_log()`s failures so a
-database problem never disturbs the response. This is the app's only stateful behaviour; it needs the
+database problem never disturbs the response. It also saves each finished response as the current weather in the one-row `met_office_current`
+table (`CurrentWeatherRecordingDataProvider` wrapping `DataProvider`, again best-effort), which the
+smart home reader serves from the database. These writes are the app's only stateful behaviour; it needs the
 `CHRISTIANBROWN_DATABASE_DSN` env var and (in production) the shared Cloud SQL instance attached over
 the `/cloudsql` socket.
 
