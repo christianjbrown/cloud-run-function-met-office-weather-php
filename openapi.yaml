@@ -51,8 +51,8 @@ paths:
                   precipitation: 0
                   uv_index: 1
                   visibility: 31474
-                  wind_speed: 6.1515748031496
-                  wind_gust: 13.600572655691
+                  wind_speed: 6.15
+                  wind_gust: 13.6
                   wind_direction: NE
                   wind_direction_degrees: 40
                   type: 1
