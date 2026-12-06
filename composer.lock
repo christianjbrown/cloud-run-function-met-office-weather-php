@@ -69,24 +69,25 @@
         },
         {
             "name": "christianjbrown/api-client",
-            "version": "v3.0.1",
+            "version": "v3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/christianjbrown/api-client-php.git",
-                "reference": "f15f1a9d73a5708af37d4620856a50db9dd197b0"
+                "reference": "ed851915e33312efdf5b74ab1d6fd14af02fd1d1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/christianjbrown/api-client-php/zipball/f15f1a9d73a5708af37d4620856a50db9dd197b0",
-                "reference": "f15f1a9d73a5708af37d4620856a50db9dd197b0",
+                "url": "https://api.github.com/repos/christianjbrown/api-client-php/zipball/ed851915e33312efdf5b74ab1d6fd14af02fd1d1",
+                "reference": "ed851915e33312efdf5b74ab1d6fd14af02fd1d1",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-libxml": "*",
                 "ext-simplexml": "*",
-                "guzzlehttp/guzzle": "^7.15",
+                "guzzlehttp/guzzle": "^7.15 || ^8.0",
                 "php": "^8.5",
+                "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
                 "psr/http-message": "^1.1 || ^2.0",
                 "symfony/dependency-injection": "^8.0"
@@ -122,10 +123,10 @@
             ],
             "support": {
                 "issues": "https://github.com/christianjbrown/api-client-php/issues",
-                "source": "https://github.com/christianjbrown/api-client-php/tree/v3.0.1"
+                "source": "https://github.com/christianjbrown/api-client-php/tree/v3.1.0"
             },
-            "time": "2026-10-01T11:29:39+00:00",
-            "published-time": "2026-10-01T11:29:45+00:00"
+            "time": "2026-12-05T18:38:01+00:00",
+            "published-time": "2026-12-05T18:38:14+00:00"
         },
         {
             "name": "christianjbrown/christianbrown-database-orm",
